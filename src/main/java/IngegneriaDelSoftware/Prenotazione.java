@@ -13,7 +13,7 @@ public class Prenotazione {
     private LocalDate dataFineRicorrenza;
         
         public Prenotazione(Aula aula, LocalDateTime dataOraInizio, LocalDateTime dataOraFine, Docente docente, String tipoAttivita, String nomeAttivita, boolean ricorrenza, LocalDate dataFineRicorrenza) {
-
+            this.aula=aula;
         }
 
 }
