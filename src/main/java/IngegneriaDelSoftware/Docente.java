@@ -5,7 +5,7 @@ public class Docente {
     private String cognome;
     private String email;
         
-        public Docente(){
+        public Docente(String nome, String cognome, String email){
             setNome("nome");
             setCognome("cognome");
             setEmail("email");
