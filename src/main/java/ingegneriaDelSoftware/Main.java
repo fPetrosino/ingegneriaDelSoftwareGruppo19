@@ -1,4 +1,4 @@
-package IngegneriaDelSoftware;
+package ingegneriaDelSoftware;
 
 public class Main {
 
@@ -7,3 +7,4 @@ public class Main {
 	}
 
 }
+	

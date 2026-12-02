@@ -1,4 +1,4 @@
-package IngegneriaDelSoftware;
+package ingegneriaDelSoftware_Model;
 
 public class Docente {
     private String nome;
