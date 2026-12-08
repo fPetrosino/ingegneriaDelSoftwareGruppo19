@@ -20,31 +20,31 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * @brief Classe principale dell'applicazione JavaFX.
+- @brief Classe principale dell'applicazione JavaFX.
  *
- * Si occupa di creare e collegare tutti gli oggetti dell'applicazione
- * (repository, gestori, controller e viste) e di aprire la finestra principale.
+- Si occupa di creare e collegare tutti gli oggetti dell'applicazione
+- (repository, gestori, controller e viste) e di aprire la finestra principale.
  */
 public class MainApp extends Application {
     private static final String PERCORSO_ARCHIVIO = "data";
 
     /**
-     * @brief Avvia l'applicazione e mostra la finestra principale.
+- @brief Avvia l'applicazione e mostra la finestra principale.
      *
-     * Carica l'archivio dalla cartella "data", crea i gestori, i controller e le viste,
-     * collega gli aggiornamenti tra le schermate e infine imposta la scena sullo stage.
-     * @param stage finestra principale fornita da JavaFX
-     * @throws Exception se il caricamento dell'archivio o del foglio di stile non va a buon fine
+- Carica l'archivio dalla cartella "data", crea i gestori, i controller e le viste,
+- collega gli aggiornamenti tra le schermate e infine imposta la scena sullo stage.
+- @param stage finestra principale fornita da JavaFX
+- @throws Exception se il caricamento dell'archivio o del foglio di stile non va a buon fine
      */
     @Override
     public void start(Stage stage) throws Exception {
     }
 
     /**
-     * @brief Punto di ingresso del programma: lancia l'applicazione JavaFX.
-     * @param args argomenti da riga di comando (non utilizzati)
+- @brief Punto di ingresso del programma: lancia l'applicazione JavaFX.
+- @param args argomenti da riga di comando (non utilizzati)
      */
     public static void main(String[] args) {
         
-}/*
- 
+    }
+}
