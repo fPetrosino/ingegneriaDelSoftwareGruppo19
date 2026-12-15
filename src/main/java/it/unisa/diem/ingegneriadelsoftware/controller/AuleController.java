@@ -55,6 +55,9 @@ public class AuleController {
      *         o se la capienza minima è negativa
      */
     public List<Aula> cercaAule(String codiceoNome, String edificio, String piano, String capienzaMin) throws DominioException {
+        Integer pianoNumero = convertiInInteroFacoltativo(piano, "piano");
+        Integer capMin = convertiInInteroFacoltativo(capienzaMin, "capienza minima");
+        return gestoreAule.cercaAule(codiceoNome, edificio, pianoNumero, capMin);
     }
 
     /**
@@ -68,6 +71,10 @@ public class AuleController {
      *         se il codice è già usato o se il salvataggio su file fallisce
      */
     public void inserisciAula(String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) throws DominioException {
+        int piano = convertiInIntero(pianoTesto, "piano");
+        int capienza = convertiInIntero(capienzaTesto, "capienza");
+        gestoreAule.inserisciAula(new Aula(codice, nome, edificio, piano, capienza));
+        notificaModifica();
     }
 
     /**
@@ -81,6 +88,10 @@ public class AuleController {
      *         o se il salvataggio su file fallisce
      */
     public void modificaAula(String codice, String nome, String edificio, String pianoTesto, String capienzaTesto) throws DominioException {
+        int piano = convertiInIntero(pianoTesto, "piano");
+        int capienza = convertiInIntero(capienzaTesto, "capienza");
+        gestoreAule.modificaAula(codice, nome, edificio, piano, capienza);
+        notificaModifica();
     }
 
     /**
@@ -89,14 +100,32 @@ public class AuleController {
      * @throws DominioException se l'aula non esiste o se il salvataggio su file fallisce
      */
     public void eliminaAula(String codice) throws DominioException {
+        gestoreAule.eliminaAula(codice);
+        notificaModifica();
     }
 
     private int convertiInIntero(String valore, String campo) throws DominioException {
+        try {
+            return Integer.parseInt(valore.trim());
+        } catch (Exception e) {
+            throw new DominioException("Valore non valido per il campo " + campo);
+        }
     }
 
     private Integer convertiInInteroFacoltativo(String valore, String campo) throws DominioException {
+        if (valore == null || valore.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.parseInt(valore.trim());
+        } catch (NumberFormatException e) {
+            throw new DominioException("Il campo " + campo + " deve essere un numero intero");
+        }
     }
 
     private void notificaModifica() {
+        if (onDatiModificati != null) {
+            onDatiModificati.run();
+        }
     }
 }

@@ -26,6 +26,7 @@ public class DocentiController {
      * @param onDatiModificati azione da eseguire, può essere null
      */
     public void setOnDatiModificati(Runnable onDatiModificati) {
+        this.onDatiModificati = onDatiModificati;
     }
 
     /**
@@ -33,6 +34,7 @@ public class DocentiController {
      * @return lista dei docenti ordinata per cognome e nome
      */
     public List<Docente> getDocentiOrdinati() {
+        gestoreDocenti.getDocentiOrdinati();
     }
 
     /**
@@ -41,6 +43,7 @@ public class DocentiController {
      * @return lista dei docenti trovati, ordinata per cognome e nome
      */
     public List<Docente> cercaDocenti(String cognomeoEmail) {
+        return gestoreDocenti.cercaDocenti(cognomeoEmail);
     }
 
     /**
@@ -52,6 +55,8 @@ public class DocentiController {
      *         o se il salvataggio su file fallisce
      */
     public void inserisciDocente(String email, String nome, String cognome) throws DominioException {
+        gestoreDocenti.inserisciDocente(new Docente(email, nome, cognome));
+        notificaModifica();
     }
 
     /**
@@ -63,6 +68,8 @@ public class DocentiController {
      *         o se il salvataggio su file fallisce
      */
     public void modificaDocente(String email, String nome, String cognome) throws DominioException {
+        gestoreDocenti.modificaDocente(email, nome, cognome);
+        notificaModifica();
     }
 
     /**
@@ -71,8 +78,13 @@ public class DocentiController {
      * @throws DominioException se il docente non esiste o se il salvataggio su file fallisce
      */
     public void eliminaDocente(String email) throws DominioException {
+        gestoreDocenti.eliminaDocente(email);
+        notificaModifica()
     }
 
     private void notificaModifica() {
+        if (onDatiModificati != null) {
+            onDatiModificati.run();
+        }
     }
 }
