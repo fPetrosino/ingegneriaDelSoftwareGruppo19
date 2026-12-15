@@ -34,7 +34,7 @@ public class DocentiController {
      * @return lista dei docenti ordinata per cognome e nome
      */
     public List<Docente> getDocentiOrdinati() {
-        gestoreDocenti.getDocentiOrdinati();
+        return gestoreDocenti.getDocentiOrdinati();
     }
 
     /**
@@ -79,7 +79,7 @@ public class DocentiController {
      */
     public void eliminaDocente(String email) throws DominioException {
         gestoreDocenti.eliminaDocente(email);
-        notificaModifica()
+        notificaModifica();
     }
 
     private void notificaModifica() {
