@@ -42,6 +42,7 @@ public class PrenotazioniController {
      * @return lista delle aule ordinata per codice
      */
     public List<Aula> getTutteAule() {
+        return gestoreAule.getTutteAule();
     }
 
     /**
@@ -49,6 +50,7 @@ public class PrenotazioniController {
      * @return lista dei docenti ordinata per cognome e nome
      */
     public List<Docente> getTuttiDocenti() {
+        return gestoreDocenti.getDocentiOrdinati();
     }
 
     /**
@@ -59,6 +61,7 @@ public class PrenotazioniController {
      * @return prenotazioni ordinate per data e ora
      */
     public List<Prenotazione> getPrenotazioniFiltrate(Aula aula, Docente docente, LocalDate data) {
+        return gestorePrenotazioni.getPrenotazioniFiltrate(aula, docente, data);
     }
 
     /**
@@ -71,6 +74,9 @@ public class PrenotazioniController {
      *         o se l'ora di fine non è successiva a quella di inizio
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, String oraInizioStr, String oraFineStr) throws DominioException {
+        LocalTime inizio = convertiInOra(oraInizioStr, "inizio");
+        LocalTime fine = convertiInOra(oraFineStr, "fine");
+        return gestorePrenotazioni.cercaAuleDisponibili(data, inizio, fine);
     }
 
     /**
@@ -88,6 +94,15 @@ public class PrenotazioniController {
      *         con un'altra prenotazione o se il salvataggio su file fallisce
      */
     public void salvaPrenotazione(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDate data, String oraInizioStr, String oraFineStr, boolean ricorrente, LocalDate dataFineRicorrenza) throws DominioException {
+        LocalTime inizio = convertiInOra(oraInizioStr, "inizio");
+        LocalTime fine = convertiInOra(oraFineStr, "fine");
+        if (ricorrente) {
+            gestorePrenotazioni.creaPrenotazioneRicorrente(
+                    aula, docente, tipo, denominazione, data, inizio, fine, dataFineRicorrenza);
+        } else {
+            gestorePrenotazioni.creaPrenotazioneSingola(
+                    aula, docente, tipo, denominazione, data, inizio, fine);
+        }
     }
 
     /**
@@ -104,6 +119,10 @@ public class PrenotazioniController {
      *         se c'è una sovrapposizione o se il salvataggio su file fallisce
      */
     public void modificaPrenotazione(Prenotazione originale, Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDate data, String oraInizioStr, String oraFineStr) throws DominioException {
+        LocalTime inizio = convertiInOra(oraInizioStr, "inizio");
+        LocalTime fine = convertiInOra(oraFineStr, "fine");
+        gestorePrenotazioni.modificaPrenotazione(originale, aula, docente, tipo,
+                denominazione, data, inizio, fine);
     }
 
     /**
@@ -113,6 +132,10 @@ public class PrenotazioniController {
      *         o se il salvataggio su file fallisce
      */
     public void cancellaSingola(Prenotazione prenotazione) throws DominioException {
+        if (prenotazione == null) {
+            throw new DominioException("Selezionare una prenotazione da cancellare");
+        }
+        gestorePrenotazioni.cancellaPrenotazioneSingola(prenotazione.getId());
     }
 
     /**
@@ -125,6 +148,14 @@ public class PrenotazioniController {
      *         di una serie ricorrente o se il salvataggio su file fallisce
      */
     public int cancellaSerieFutura(Prenotazione prenotazione) throws DominioException {
+        if (prenotazione == null) {
+            throw new DominioException("Selezionare una prenotazione da cancellare");
+        }
+        if (!prenotazione.isRicorrente()) {
+            throw new DominioException("La prenotazione selezionata non fa parte di una serie ricorrente");
+        }
+        return gestorePrenotazioni.cancellaSerieFutura(
+                prenotazione.getSerieRicorrente().getIdSerie(), prenotazione.getData());
     }
 
     /**
@@ -135,8 +166,18 @@ public class PrenotazioniController {
      *         oppure se il salvataggio su file fallisce
      */
     public int cancellaInteraSerie(Prenotazione prenotazione) throws DominioException {
+        if (prenotazione == null || !prenotazione.isRicorrente()) {
+            throw new DominioException("La prenotazione selezionata non fa parte di una serie ricorrente");
+        }
+        return gestorePrenotazioni.cancellaInteraSerie(
+                prenotazione.getSerieRicorrente().getIdSerie());
     }
 
     private LocalTime convertiInOra(String testo, String etichetta) throws DominioException {
+        try {
+            return LocalTime.parse(testo.trim());
+        } catch (DateTimeParseException | NullPointerException e) {
+            throw new DominioException("Formato ora " + etichetta + " non valido (usa HH:MM, es. 09:00)");
+        }
     }
 }
