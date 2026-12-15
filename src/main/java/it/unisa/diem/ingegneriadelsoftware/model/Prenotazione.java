@@ -84,7 +84,10 @@ public class Prenotazione implements Comparable<Prenotazione> {
      * @return true se le due fasce orarie si sovrappongono
      */
     public boolean siSovrappone(LocalDate altraData, LocalTime altroInizio, LocalTime altraFine) {
-
+        if (!Objects.equals(this.data, altraData)) {
+            return false;
+        }
+        return this.oraInizio.isBefore(altraFine) && altroInizio.isBefore(this.oraFine);
     }
 
     /**
@@ -147,7 +150,12 @@ public class Prenotazione implements Comparable<Prenotazione> {
      */
     @Override
     public int compareTo(Prenotazione other) {
-
+        int cmpData = this.data.compareTo(other.data);
+        if (cmpData != 0) return cmpData;
+        int cmpInizio = this.oraInizio.compareTo(other.oraInizio);
+        if (cmpInizio != 0) return cmpInizio;
+        int cmpFine = this.oraFine.compareTo(other.oraFine);
+        return (cmpFine != 0) ? cmpFine : Integer.compare(this.id, other.id);
     }
 
     /**

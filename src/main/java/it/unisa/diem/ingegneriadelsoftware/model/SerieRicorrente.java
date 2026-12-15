@@ -62,6 +62,15 @@ public class SerieRicorrente {
      * @return lista delle date (vuota se le date mancano o se la fine è prima dell'inizio)
      */
     public List<LocalDate> generaDateOccorrenze() {
-
+        List<LocalDate> date = new ArrayList<>();
+        if (dataInizio == null || dataFine == null || dataFine.isBefore(dataInizio)) {
+            return date;
+        }
+        LocalDate corrente = dataInizio;
+        while (!corrente.isAfter(dataFine)) {
+            date.add(corrente);
+            corrente = corrente.plusWeeks(1);
+        }
+        return date;
     }
 }
